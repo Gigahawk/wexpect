@@ -51,7 +51,7 @@ import shutil
 import types
 import traceback
 import signal
-import pkg_resources
+from importlib.metadata import version, PackageNotFoundError
 from io import StringIO
 
 try:
@@ -75,8 +75,8 @@ maxconsoleY = 8000
 
 # The version is handled by the package: pbr, which derives the version from the git tags.
 try:
-    __version__ = pkg_resources.require("wexpect")[0].version
-except: # pragma: no cover
+    __version__ = version("wexpect")
+except PackageNotFoundError:
     __version__ = '0.0.1.unkowndev0'
 
 __all__ = ['ExceptionPexpect', 'EOF', 'TIMEOUT', 'spawn', 'run', 'which',
