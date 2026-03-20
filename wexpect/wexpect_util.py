@@ -21,6 +21,8 @@ EOF_CHAR = b'\x04'
 SIGNAL_CHARS = {
     signal.SIGTERM: b'\x011',  # Device control 1
     signal.SIGINT: b'\x012',  # Device control 2
+    signal.CTRL_C_EVENT: b'\x013',  # Device control 3
+    signal.CTRL_BREAK_EVENT: b'\x014',  # Device control 4
 }
 
 SPAM = 5
